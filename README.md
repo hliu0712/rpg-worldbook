@@ -1,10 +1,12 @@
-# RPG Worldbook
+# Memento
 
-用于管理长篇桌游与对话式 RPG 的世界书。按世界和分支保存规则、人物、状态、剧情原文与检查点，通过网页查看，也可以让支持本地 MCP 的客户端读写。
+[简体中文](README.zh-CN.md)
 
-## 本地启动
+Memento is a local worldbook for long-running tabletop and chat-based RPGs. Save rules, characters, state changes, original story text, and checkpoints by world and branch. Use the web app to manage them or connect an MCP client on the same device.
 
-需要 Node.js 22.13 或更新版本。
+## Run locally
+
+You need Node.js 22.13 or newer.
 
 ```sh
 npm ci
@@ -12,26 +14,32 @@ npm run db:local
 npm run dev
 ```
 
-打开 `http://127.0.0.1:5173/`。自带的「雾港纪事」是虚构的功能演示。点「管理世界」可以创建自己的世界。D1 与 R2 在本地由 Wrangler 模拟，持久数据保存在 `.wrangler/`。完整 JSON 备份可在网页设置里导出。
+Open http://127.0.0.1:5173/. **Mistport Chronicle** is a fictional example. Use **Manage worlds** to start your own. The app follows the browser's language on the first visit. Use **English** or **中文** in the header to switch. Your preference stays in the browser.
 
-MCP endpoint 为 `http://127.0.0.1:5173/mcp`，使用 Streamable HTTP。把它填入支持本地 HTTP MCP 的客户端，按实际启动端口调整。接续用 `resume_world`，整理本轮规则和记忆用 `prepare_turn`。智能存档仍需要客户端提交剧情原文，再按事件归档。
+Wrangler emulates D1 and R2 locally and keeps saves in `.wrangler/`. Use **Settings → Export JSON backup** to make a portable copy.
 
-开发服务监听回环地址，供同一台设备使用。远程部署需要另外实现身份验证和网络访问控制。
+## Connect an MCP client
 
-## 功能
+Use `http://127.0.0.1:5173/mcp` with Streamable HTTP. Adjust the port if your server uses a different one.
 
-- 世界和分支内的记忆检索、剧情原文与状态跟踪。
-- 按世界管理必读规则、生效条件、角色知情范围与临时规则。
-- 智能缓冲、按事件提交、写入回执与冲突审核。
-- 续玩、回溯、切换分支与历史快照归档。
+- Open **User guide** in the app for English setup and play instructions.
+- Call `resume_world` to resume a saved campaign.
+- Call `prepare_turn` to assemble rules, current state, and relevant memory.
+- In smart mode, the client submits new story text and saves at event boundaries. The original story and rules keep their written language.
 
-## 开发检查
+The development server binds to loopback. Remote deployment requires separate authentication and access controls.
+
+## Features
+
+- Character, rule, and state tracking scoped to each world and branch.
+- Event-based saves, draft recovery, conflict review, and offscreen agendas.
+- Checkpoints, rewinds, branches, and searchable story history.
+
+## Development checks
 
 ```sh
 npx tsc --noEmit
 npm test
 ```
 
-## 许可证
-
-本项目采用 [MIT License](LICENSE)。各依赖项按其自带的许可证分发。
+[MIT License](LICENSE)
