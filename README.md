@@ -1,2 +1,37 @@
-# rpg-worldbook
-A self-hosted worldbook for long-running RPG campaigns, with event-based saves, branching, and an MCP interface.
+# RPG Worldbook
+
+用于管理长篇桌游与对话式 RPG 的世界书。按世界和分支保存规则、人物、状态、剧情原文与检查点，通过网页查看，也可以让支持本地 MCP 的客户端读写。
+
+## 本地启动
+
+需要 Node.js 22.13 或更新版本。
+
+```sh
+npm ci
+npm run db:local
+npm run dev
+```
+
+打开 `http://127.0.0.1:5173/`。自带的「雾港纪事」是虚构的功能演示。点「管理世界」可以创建自己的世界。D1 与 R2 在本地由 Wrangler 模拟，持久数据保存在 `.wrangler/`。完整 JSON 备份可在网页设置里导出。
+
+MCP endpoint 为 `http://127.0.0.1:5173/mcp`，使用 Streamable HTTP。把它填入支持本地 HTTP MCP 的客户端，按实际启动端口调整。接续用 `resume_world`，整理本轮规则和记忆用 `prepare_turn`。智能存档仍需要客户端提交剧情原文，再按事件归档。
+
+开发服务监听回环地址，供同一台设备使用。远程部署需要另外实现身份验证和网络访问控制。
+
+## 功能
+
+- 世界和分支内的记忆检索、剧情原文与状态跟踪。
+- 按世界管理必读规则、生效条件、角色知情范围与临时规则。
+- 智能缓冲、按事件提交、写入回执与冲突审核。
+- 续玩、回溯、切换分支与历史快照归档。
+
+## 开发检查
+
+```sh
+npx tsc --noEmit
+npm test
+```
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。各依赖项按其自带的许可证分发。
